@@ -9,8 +9,8 @@
   <meta name="theme-color" content="#0F766E" />
   <title>LifeOS 52 — พิชิตยอดเขา 52 สัปดาห์</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
-  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="icon" href="./icon-180.png" type="image/png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./icon-180.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -680,6 +680,7 @@
 
   <script>
     /* ==================== Constants & State ==================== */
+    const DEFAULT_API_URL = 'https://script.google.com/macros/s/AKfycbyBwat6xoN5Pea1fl-5Id7tWtK4Ls0x74yvcgonpB5rgvvkCJi5ju6z60cjBJYYpYnK/exec';
     const LS_API   = 'lifeos52_api_url';
     const LS_PIN   = 'lifeos52_pin';
     const LS_THEME = 'lifeos52_theme';
@@ -754,7 +755,7 @@
       const urlApi = params.get('api');
       if (urlApi) localStorage.setItem(LS_API, urlApi);
 
-      state.apiUrl = localStorage.getItem(LS_API) || '';
+      state.apiUrl = localStorage.getItem(LS_API) || DEFAULT_API_URL;
       state.pin = localStorage.getItem(LS_PIN) || '';
 
       if (IS_GAS) {
