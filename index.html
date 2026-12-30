@@ -1,0 +1,1529 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="LifeOS 52" />
+  <meta name="theme-color" content="#0F766E" />
+  <title>LifeOS 52 — พิชิตยอดเขา 52 สัปดาห์</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #F6F6F3;
+      --surface: #FFFFFF;
+      --surface-2: #F0F0EC;
+      --border: #E5E5DF;
+      --text: #18181B;
+      --text-2: #52525B;
+      --text-3: #8E8E93;
+      --accent: #0F766E;
+      --accent-soft: #E6F6F4;
+      --accent-text: #0B5E58;
+      --amber: #D97706;
+      --amber-soft: #FEF3C7;
+      --green: #15803D;
+      --green-soft: #DCFCE7;
+      --red: #DC2626;
+      --red-soft: #FEE2E2;
+      --rest: #64748B;
+      --rest-soft: #F1F5F9;
+      --shadow: 0 2px 10px rgba(0,0,0,0.04);
+      --radius: 16px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] {
+      --bg: #0F1114;
+      --surface: #181B20;
+      --surface-2: #22262D;
+      --border: #2C313A;
+      --text: #F4F4F5;
+      --text-2: #A1A1AA;
+      --text-3: #71717A;
+      --accent: #14B8A6;
+      --accent-soft: rgba(20,184,166,0.16);
+      --accent-text: #5EEAD4;
+      --amber: #F59E0B;
+      --amber-soft: rgba(245,158,11,0.18);
+      --green: #22C55E;
+      --green-soft: rgba(34,197,94,0.16);
+      --red: #F87171;
+      --red-soft: rgba(248,113,113,0.16);
+      --rest: #94A3B8;
+      --rest-soft: rgba(148,163,184,0.14);
+      --shadow: 0 4px 16px rgba(0,0,0,0.28);
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg); color: var(--text);
+      font-family: 'Sarabun', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 15px; line-height: 1.45;
+      min-height: 100vh;
+    }
+    button, input, select, textarea { font-family: inherit; color: inherit; }
+
+    /* ---------- Auth Screen ---------- */
+    .auth-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      padding: 20px;
+    }
+    .auth-card {
+      width: 100%; max-width: 400px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px; padding: 28px 24px; box-shadow: var(--shadow);
+      text-align: center;
+    }
+    .auth-logo {
+      width: 68px; height: 68px; margin: 0 auto 14px; border-radius: 18px;
+      background: linear-gradient(135deg, #0F766E, #0D4F4A);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 32px; color: #fff; box-shadow: 0 8px 20px rgba(15,118,110,0.25);
+    }
+    .auth-title { font-size: 22px; font-weight: 800; margin: 0 0 4px; letter-spacing: -0.2px; }
+    .auth-sub { font-size: 13.5px; color: var(--text-2); margin: 0 0 20px; }
+    .field { text-align: left; margin-bottom: 14px; }
+    .field label { display: block; font-size: 12.5px; font-weight: 600; color: var(--text-2); margin-bottom: 6px; }
+    .input, .select, .textarea {
+      width: 100%; border: 1px solid var(--border); background: var(--surface-2);
+      border-radius: 12px; padding: 11px 13px; font-size: 15px; outline: none;
+      transition: border-color .15s, background .15s;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent); background: var(--surface);
+    }
+    .pin-input {
+      text-align: center; font-size: 24px; font-weight: 700; letter-spacing: 10px;
+      padding: 12px 16px;
+    }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      border: none; border-radius: 12px; padding: 12px 16px;
+      font-size: 15px; font-weight: 700; cursor: pointer; transition: opacity .15s, transform .1s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-primary { background: var(--accent); color: #fff; width: 100%; }
+    .btn-soft { background: var(--surface-2); color: var(--text); border: 1px solid var(--border); width: 100%; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-sm { padding: 7px 11px; font-size: 13px; border-radius: 10px; width: auto; }
+    .auth-err {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px;
+      background: var(--red-soft); color: var(--red); font-size: 13px; font-weight: 600;
+      display: none;
+    }
+    .auth-divider {
+      display: flex; align-items: center; gap: 10px; margin: 16px 0;
+      color: var(--text-3); font-size: 12px;
+    }
+    .auth-divider::before, .auth-divider::after {
+      content: ""; flex: 1; height: 1px; background: var(--border);
+    }
+    .tiny-link {
+      background: none; border: none; color: var(--accent-text); font-size: 12.5px;
+      font-weight: 600; cursor: pointer; padding: 4px; text-decoration: underline;
+    }
+
+    /* ---------- Main App Shell ---------- */
+    .app { display: none; max-width: 720px; margin: 0 auto; padding-bottom: calc(82px + var(--safe-bottom)); }
+    .topbar {
+      position: sticky; top: 0; z-index: 20;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .topbar-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .brand { display: flex; align-items: center; gap: 8px; font-weight: 800; font-size: 17px; }
+    .badge-mode {
+      font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent-text);
+    }
+    .badge-mode.demo { background: var(--amber-soft); color: var(--amber); }
+    .icon-btn {
+      width: 34px; height: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface); display: inline-flex; align-items: center; justify-content: center;
+      cursor: pointer; font-size: 15px;
+    }
+    .icon-btn:active { transform: scale(0.94); }
+    .weekbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      margin-top: 8px;
+    }
+    .week-nav { display: flex; align-items: center; gap: 6px; }
+    .week-label {
+      font-size: 13.5px; font-weight: 700; padding: 5px 10px; border-radius: 10px;
+      background: var(--surface); border: 1px solid var(--border);
+    }
+
+    .content { padding: 14px; display: flex; flex-direction: column; gap: 14px; }
+    .tab-panel { display: none; flex-direction: column; gap: 14px; }
+    .tab-panel.active { display: flex; }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow);
+    }
+    .card-hd {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      margin-bottom: 12px;
+    }
+    .card-title { font-size: 15.5px; font-weight: 800; margin: 0; display: flex; align-items: center; gap: 6px; }
+    .card-sub { font-size: 12.5px; color: var(--text-2); margin: 2px 0 0; }
+
+    /* ---------- Mountain Hero ---------- */
+    .mountain-box {
+      background: linear-gradient(180deg, var(--accent-soft) 0%, var(--surface) 100%);
+      border-radius: 14px; padding: 10px 10px 6px; border: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .kpi-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .kpi {
+      background: var(--surface-2); border-radius: 12px; padding: 10px 8px; text-align: center;
+      border: 1px solid var(--border);
+    }
+    .kpi-val { font-size: 19px; font-weight: 800; line-height: 1.15; }
+    .kpi-lbl { font-size: 11px; color: var(--text-2); margin-top: 2px; font-weight: 600; }
+    .kpi.ok .kpi-val { color: var(--green); }
+    .kpi.bad .kpi-val { color: var(--red); }
+    .kpi.accent .kpi-val { color: var(--accent); }
+    .kpi.amber .kpi-val { color: var(--amber); }
+
+    .status-banner {
+      margin-top: 10px; padding: 10px 12px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    }
+    .status-banner.pass { background: var(--green-soft); color: var(--green); }
+    .status-banner.keep { background: var(--amber-soft); color: var(--amber); }
+
+    .trail-quarters { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+    .q-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 12px; padding: 8px 10px; }
+    .q-hd { display: flex; justify-content: space-between; font-size: 11.5px; font-weight: 700; color: var(--text-2); margin-bottom: 6px; }
+    .dots { display: grid; grid-template-columns: repeat(13, 1fr); gap: 3px; }
+    .dot {
+      height: 12px; border-radius: 3px; background: var(--border); cursor: pointer;
+      transition: transform .1s;
+    }
+    .dot:hover { transform: scale(1.2); }
+    .dot.pass { background: var(--green); }
+    .dot.partial { background: var(--amber); }
+    .dot.current { outline: 2px solid var(--accent); outline-offset: 1px; }
+
+    /* ---------- Today Pulse ---------- */
+    .pulse-list { display: flex; flex-direction: column; gap: 8px; }
+    .pulse-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 10px 12px; border-radius: 12px; background: var(--surface-2);
+      border: 1px solid var(--border);
+    }
+    .pulse-info { min-width: 0; flex: 1; }
+    .pulse-name { font-weight: 700; font-size: 14px; display: flex; align-items: center; gap: 6px; }
+    .pulse-detail { font-size: 12px; color: var(--text-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .state-pill {
+      border: none; border-radius: 999px; padding: 6px 11px; font-size: 12.5px; font-weight: 700;
+      cursor: pointer; white-space: nowrap;
+    }
+    .state-pill.pass { background: var(--green-soft); color: var(--green); }
+    .state-pill.fail { background: var(--red-soft); color: var(--red); }
+    .state-pill.rest { background: var(--rest-soft); color: var(--rest); }
+    .state-pill.future { background: var(--surface); color: var(--text-3); border: 1px solid var(--border); }
+
+    /* ---------- Prosth Bar ---------- */
+    .prog-track { height: 10px; border-radius: 999px; background: var(--surface-2); overflow: hidden; border: 1px solid var(--border); }
+    .prog-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--accent), #10B981); transition: width .4s ease; }
+
+    /* ---------- 5x7 Discipline Matrix ---------- */
+    .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .matrix { width: 100%; border-collapse: separate; border-spacing: 4px; min-width: 340px; }
+    .matrix th { font-size: 11.5px; font-weight: 700; color: var(--text-2); padding: 4px 2px; text-align: center; }
+    .matrix th.today-col { color: var(--accent); }
+    .matrix td.p-col { font-size: 12.5px; font-weight: 700; padding: 4px 6px 4px 0; white-space: nowrap; }
+    .matrix td.p-col small { display: block; font-size: 10.5px; font-weight: 500; color: var(--text-3); }
+    .cell-btn {
+      width: 100%; height: 36px; min-width: 34px; border-radius: 10px; border: 1px solid var(--border);
+      background: var(--surface-2); font-size: 15px; cursor: pointer;
+      display: flex; align-items: center; justify-content: center; position: relative;
+    }
+    .cell-btn.pass { background: var(--green-soft); border-color: color-mix(in srgb, var(--green) 35%, transparent); }
+    .cell-btn.fail { background: var(--red-soft); border-color: color-mix(in srgb, var(--red) 30%, transparent); }
+    .cell-btn.rest { background: var(--rest-soft); }
+    .cell-btn.future { opacity: 0.45; }
+    .cell-btn.has-ov::after {
+      content: ""; position: absolute; top: 3px; right: 3px; width: 5px; height: 5px;
+      border-radius: 50%; background: var(--accent);
+    }
+    .score-pill {
+      font-size: 12px; font-weight: 800; padding: 3px 7px; border-radius: 8px;
+      background: var(--surface-2); border: 1px solid var(--border); text-align: center; white-space: nowrap;
+    }
+
+    /* ---------- Forms ---------- */
+    .form-grid { display: flex; flex-direction: column; gap: 11px; }
+    .textarea { min-height: 68px; resize: vertical; }
+
+    /* ---------- Wheel of Life ---------- */
+    .seg {
+      display: inline-flex; background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: 11px; padding: 3px; gap: 2px; flex-wrap: wrap;
+    }
+    .seg button {
+      border: none; background: transparent; padding: 6px 10px; border-radius: 8px;
+      font-size: 12.5px; font-weight: 700; color: var(--text-2); cursor: pointer;
+    }
+    .seg button.active { background: var(--surface); color: var(--accent-text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+    .radar-wrap { display: flex; justify-content: center; padding: 4px 0; }
+    .slider-row {
+      display: grid; grid-template-columns: 145px 1fr 30px; align-items: center; gap: 10px;
+      padding: 6px 0; border-bottom: 1px dashed var(--border);
+    }
+    .slider-row:last-child { border-bottom: none; }
+    .slider-lbl { font-size: 13px; font-weight: 600; }
+    .slider-val { font-size: 14px; font-weight: 800; text-align: right; color: var(--accent); }
+    input[type="range"] { accent-color: var(--accent); width: 100%; }
+
+    /* ---------- Rewards & Time Capsule ---------- */
+    .reward-item {
+      border: 1px solid var(--border); border-radius: 14px; padding: 12px;
+      background: var(--surface-2); display: flex; flex-direction: column; gap: 8px;
+    }
+    .reward-item.unlocked { border-color: var(--green); background: color-mix(in srgb, var(--green-soft) 45%, var(--surface)); }
+    .reward-hd { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .envelope {
+      background: linear-gradient(135deg, #FEF9E7 0%, #FDF2E9 100%);
+      color: #3F2E1D; border: 1px solid #F3D9B1; border-radius: 18px;
+      padding: 20px 18px; text-align: center;
+    }
+    [data-theme="dark"] .envelope {
+      background: linear-gradient(135deg, #272017 0%, #1F1B16 100%);
+      color: #FDE68A; border-color: #4A3A24;
+    }
+    .countdown-num { font-size: 36px; font-weight: 800; line-height: 1.1; color: var(--amber); margin: 4px 0; }
+    .letter-body {
+      text-align: left; background: var(--surface); color: var(--text);
+      border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      margin-top: 14px; font-size: 14.5px; line-height: 1.7;
+    }
+    .letter-body h2, .letter-body h3 { margin: 12px 0 6px; font-size: 16px; color: var(--accent-text); }
+    .letter-body blockquote {
+      margin: 10px 0; padding: 10px 12px; border-left: 3px solid var(--amber);
+      background: var(--surface-2); border-radius: 8px; font-style: italic;
+    }
+
+    /* ---------- Bottom Navigation ---------- */
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+      background: color-mix(in srgb, var(--surface) 94%, transparent);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 6px 8px calc(6px + var(--safe-bottom));
+      display: flex; justify-content: center;
+    }
+    .bottom-nav-inner {
+      width: 100%; max-width: 720px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    }
+    .nav-btn {
+      border: none; background: transparent; padding: 6px 4px; border-radius: 12px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      color: var(--text-3); cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .nav-btn span.ico { font-size: 20px; line-height: 1; }
+    .nav-btn.active { color: var(--accent); background: var(--accent-soft); }
+
+    /* ---------- Sheet / Modal ---------- */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.45);
+      display: none; align-items: flex-end; justify-content: center; padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .sheet {
+      width: 100%; max-width: 480px; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px 18px calc(18px + var(--safe-bottom));
+      box-shadow: 0 12px 40px rgba(0,0,0,0.25); max-height: 88vh; overflow-y: auto;
+    }
+    .sheet-hd { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .sheet-title { font-size: 16.5px; font-weight: 800; margin: 0; }
+    .ov-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .preset-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip {
+      border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px;
+      padding: 5px 10px; font-size: 12px; font-weight: 600; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent-text); }
+
+    .warn-box {
+      padding: 10px 12px; border-radius: 12px; background: var(--amber-soft);
+      color: var(--amber); font-size: 12.5px; line-height: 1.5;
+    }
+    .toast {
+      position: fixed; top: 16px; left: 50%; transform: translateX(-50%) translateY(-80px);
+      z-index: 80; background: #18181B; color: #fff; padding: 10px 16px;
+      border-radius: 999px; font-size: 13.5px; font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25); transition: transform .25s ease;
+      pointer-events: none; max-width: 90vw; text-align: center;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); }
+
+    @media (max-width: 420px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+      .trail-quarters { grid-template-columns: 1fr; }
+      .slider-row { grid-template-columns: 120px 1fr 26px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast"></div>
+
+  <!-- ==================== PIN & LOGIN SCREEN ==================== -->
+  <div id="authScreen" class="auth-wrap">
+    <div class="auth-card">
+      <div class="auth-logo">🏔️</div>
+      <h1 class="auth-title">LifeOS 52</h1>
+      <p class="auth-sub">พิชิตยอดเขา 52 สัปดาห์ · วัดวินัย 5 สายหลักเชื่อม 5 แอป</p>
+
+      <div id="apiFieldWrap" class="field">
+        <label for="apiUrlInput">ลิงก์ Apps Script Web App (/exec)</label>
+        <input id="apiUrlInput" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" autocomplete="off" />
+      </div>
+
+      <div class="field">
+        <label for="pinInput">รหัส PIN ส่วนตัว</label>
+        <input id="pinInput" class="input pin-input" type="password" inputmode="numeric" maxlength="12" placeholder="••••" autocomplete="current-password" />
+      </div>
+
+      <button id="loginBtn" class="btn btn-primary" onclick="doLogin()">🔓 เข้าสู่ระบบ</button>
+      <div id="authErr" class="auth-err"></div>
+
+      <div class="auth-divider">หรือ</div>
+      <button class="btn btn-soft" onclick="enterDemoMode()">🧪 ทดลองดูหน้าตาแอป (โหมด Demo)</button>
+      <div style="margin-top:12px;">
+        <button id="toggleApiBtn" class="tiny-link" onclick="toggleApiField()" style="display:none;">เปลี่ยนลิงก์ API</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN APP SHELL ==================== -->
+  <div id="appShell" class="app">
+    <header class="topbar">
+      <div class="topbar-row">
+        <div class="brand">
+          <span>🏔️ LifeOS 52</span>
+          <span id="modeBadge" class="badge-mode">Notion Live</span>
+        </div>
+        <div style="display:flex; gap:6px;">
+          <button class="icon-btn" title="รีเฟรชข้อมูล" onclick="loadDashboard()">🔄</button>
+          <button class="icon-btn" id="themeBtn" title="สลับโหมดสี" onclick="toggleTheme()">🌙</button>
+          <button class="icon-btn" title="ตั้งค่า" onclick="openSettings()">⚙️</button>
+          <button class="icon-btn" title="ล็อกแอป" onclick="lockApp()">🔒</button>
+        </div>
+      </div>
+      <div class="weekbar">
+        <div class="week-nav">
+          <button class="icon-btn" style="width:30px;height:30px;" onclick="shiftWeek(-7)">◀</button>
+          <div id="weekLabel" class="week-label">W01 · กำลังโหลด...</div>
+          <button class="icon-btn" style="width:30px;height:30px;" onclick="shiftWeek(7)">▶</button>
+        </div>
+        <button class="btn btn-soft btn-sm" onclick="jumpToCurrentWeek()">สัปดาห์นี้</button>
+      </div>
+    </header>
+
+    <main class="content">
+      <div id="warnBox" class="warn-box" style="display:none;"></div>
+
+      <!-- ========== TAB 1: MOUNTAIN & PULSE ========== -->
+      <section id="tab-mountain" class="tab-panel active">
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">🏔️ ยอดเขา 52 สัปดาห์ (ปี 2570)</h2>
+              <p id="mountainSub" class="card-sub">กำลังโหลดเส้นทางพิชิตยอดเขา...</p>
+            </div>
+            <span id="quarterChip" class="badge-mode">Q1</span>
+          </div>
+
+          <div class="mountain-box">
+            <svg id="mountainSvg" viewBox="0 0 600 205" width="100%" style="display:block;"></svg>
+          </div>
+
+          <div class="kpi-grid">
+            <div class="kpi ok"><div id="kpiWin" class="kpi-val">0/33</div><div class="kpi-lbl">✅ ชนะตัวเอง</div></div>
+            <div class="kpi bad"><div id="kpiLost" class="kpi-val">0</div><div class="kpi-lbl">❌ แพ้ตัวเอง</div></div>
+            <div class="kpi accent"><div id="kpiPct" class="kpi-val">0%</div><div class="kpi-lbl">🏆 วินัยสัปดาห์นี้</div></div>
+            <div class="kpi amber"><div id="kpiStreak" class="kpi-val">0w</div><div class="kpi-lbl">🔥 Streak</div></div>
+          </div>
+
+          <div id="passBanner" class="status-banner keep">
+            <span>⏳ กำลังคำนวณคะแนนสัปดาห์นี้...</span>
+            <span>เป้า ≥ 27/33</span>
+          </div>
+
+          <div id="trailGrid" class="trail-quarters"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">⚡ เช็กวินัยวันนี้ (5 สายหลัก)</h2>
+              <p id="todaySub" class="card-sub">ดึงข้อมูลอัตโนมัติจาก 5 แอปของคุณ · แตะสถานะเพื่อติ๊กเสริมได้</p>
+            </div>
+          </div>
+          <div id="todayPulse" class="pulse-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">🦷 ความคืบหน้าปิดเคส ศปท.</h2>
+              <p id="prosthSub" class="card-sub">ดึงจาก Progression Requirement ศปท.</p>
+            </div>
+            <strong id="prosthPct" style="color:var(--accent);font-size:15px;">0%</strong>
+          </div>
+          <div class="prog-track"><div id="prosthFill" class="prog-fill" style="width:0%"></div></div>
+        </div>
+      </section>
+
+      <!-- ========== TAB 2: 5x7 MATRIX & WEEKLY REVIEW ========== -->
+      <section id="tab-review" class="tab-panel">
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">📋 ตารางวินัย 7 วัน · สูตร A (33 แต้ม)</h2>
+              <p class="card-sub">แตะช่องใดก็ได้เพื่อดูรายละเอียดจากแอป หรือกดติ๊กเสริม (No-Spend · ฟังอังกฤษ · 20 นาทีทอง)</p>
+            </div>
+          </div>
+          <div class="matrix-wrap">
+            <table id="matrixTable" class="matrix"></table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">📝 Sunday Weekly Review → Notion</h2>
+              <p id="reviewSyncSub" class="card-sub">บันทึกคะแนนทั้ง 5 สายและบททบทวนลงฐานข้อมูล 🔁 Reviews ในคลิกเดียว</p>
+            </div>
+          </div>
+          <div class="form-grid">
+            <div class="field" style="margin:0;">
+              <label for="revWeakest">🎡 ด้านที่อ่อนที่สุดสัปดาห์นี้ (8 มิติ)</label>
+              <select id="revWeakest" class="select">
+                <option value="">— เลือกด้านที่ต้องซ่อมสัปดาห์หน้า —</option>
+                <option value="❤️ สุขภาพ">❤️ สุขภาพ</option>
+                <option value="🧠 จิตใจ &amp; วินัย">🧠 จิตใจ &amp; วินัย</option>
+                <option value="🦷 การเรียน &amp; คลินิก">🦷 การเรียน &amp; คลินิก</option>
+                <option value="💼 อาชีพ &amp; ธุรกิจ">💼 อาชีพ &amp; ธุรกิจ</option>
+                <option value="💰 การเงิน">💰 การเงิน</option>
+                <option value="📚 พัฒนาตัวเอง">📚 พัฒนาตัวเอง</option>
+                <option value="🏠 ครอบครัว">🏠 ครอบครัว</option>
+                <option value="🏡 บ้าน &amp; สภาพแวดล้อม">🏡 บ้าน &amp; สภาพแวดล้อม</option>
+              </select>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="revWin">🏆 จุดเด่นที่ภูมิใจสัปดาห์นี้ (Win)</label>
+              <textarea id="revWin" class="textarea" placeholder="สัปดาห์นี้ชนะตัวเองเรื่องอะไรบ้าง?"></textarea>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="revBlocker">🧱 แพ้ตัวเองตรงไหน &amp; วิธีกันหลุดสัปดาห์หน้า</label>
+              <textarea id="revBlocker" class="textarea" placeholder="จุดไหนที่หลุด และจะปรับระบบยังไงไม่ให้หลุดซ้ำ?"></textarea>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="revGratitude">🙏 ขอบคุณเรื่องเล็กๆ ที่เข้ามาในสัปดาห์นี้ (1–3 เรื่อง)</label>
+              <textarea id="revGratitude" class="textarea" placeholder="1. ขอบคุณภรรยาและลูก...&#10;2. ขอบคุณร่างกายที่ยังแข็งแรง..."></textarea>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="revIntention">✨ สิ่งที่อยากให้เกิดขึ้นจริงในสัปดาห์หน้า</label>
+              <textarea id="revIntention" class="textarea" placeholder="เขียนภาพความสำเร็จที่อยากเห็นในสัปดาห์หน้า..."></textarea>
+            </div>
+            <div class="field" style="margin:0;">
+              <label for="revFocus3">🎯 3 โฟกัสสำคัญสัปดาห์หน้า</label>
+              <textarea id="revFocus3" class="textarea" placeholder="1. ...&#10;2. ...&#10;3. ..."></textarea>
+            </div>
+            <button id="saveRevBtn" class="btn btn-primary" onclick="submitWeeklyReview()">☁️ บันทึก Weekly Review ลง Notion</button>
+            <div id="revLinkBox" style="display:none;text-align:center;font-size:13px;"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== TAB 3: WHEEL OF LIFE 8 DIMENSIONS ========== -->
+      <section id="tab-wheel" class="tab-panel">
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">🎡 วงล้อชีวิต 8 มิติ (Life OS 2570)</h2>
+              <p class="card-sub">วัดความสมดุลครบทุกมิติ ไม่หลงลืม จิตใจ · อาชีพ · บ้าน</p>
+            </div>
+            <strong id="wheelAvg" style="color:var(--accent);font-size:15px;">0.0 / 10</strong>
+          </div>
+
+          <div style="display:flex;justify-content:center;margin-bottom:10px;">
+            <div id="wheelPeriods" class="seg"></div>
+          </div>
+
+          <div class="radar-wrap">
+            <svg id="radarSvg" viewBox="0 0 360 320" width="100%" style="max-width:360px;display:block;"></svg>
+          </div>
+
+          <div style="display:flex;justify-content:center;gap:14px;font-size:12px;color:var(--text-2);margin-bottom:12px;flex-wrap:wrap;">
+            <span><b style="color:var(--accent);">●</b> ช่วงที่เลือก</span>
+            <span><b style="color:#94A3B8;">●</b> Baseline 69</span>
+            <span><b style="color:var(--amber);">╌</b> เป้าสิ้นปี 2570</span>
+          </div>
+
+          <div id="wheelSliders"></div>
+
+          <button id="saveWheelBtn" class="btn btn-primary" style="margin-top:14px;" onclick="submitWheel()">💾 บันทึกคะแนนวงล้อ</button>
+        </div>
+      </section>
+
+      <!-- ========== TAB 4: REWARDS & TIME CAPSULE LETTER ========== -->
+      <section id="tab-rewards" class="tab-panel">
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">🎁 รางวัลพิชิตแต่ละด่าน</h2>
+              <p class="card-sub">รักษาวินัยผ่านด่านแล้ว อย่าลืมให้รางวัลตัวเองและครอบครัว</p>
+            </div>
+          </div>
+          <div id="rewardsList" style="display:flex;flex-direction:column;gap:10px;"></div>
+          <button id="saveRewardsBtn" class="btn btn-soft" style="margin-top:12px;" onclick="submitRewards()">💾 บันทึกการแก้ไขรางวัล</button>
+        </div>
+
+        <div class="card">
+          <div class="card-hd">
+            <div>
+              <h2 class="card-title">💌 จดหมายถึงตัวเองในอนาคต</h2>
+              <p class="card-sub">Time Capsule · เปิดอ่านพร้อมกัน 31 ธันวาคม 2570</p>
+            </div>
+          </div>
+
+          <div class="envelope">
+            <div style="font-size:34px;">✉️</div>
+            <div style="font-size:13px;font-weight:700;opacity:0.85;">เหลืออีก</div>
+            <div id="countdownDays" class="countdown-num">--- วัน</div>
+            <div style="font-size:13px;opacity:0.85;margin-bottom:14px;">ถึงวันเปิดผนึกจดหมายบนยอดเขา W52 (31 ธ.ค. 2570)</div>
+            <div id="letterActions" style="display:flex;justify-content:center;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-amber btn-sm" onclick="openLetter(false)">🔓 เปิดอ่านฉุกเฉิน (ขอกำลังใจ)</button>
+            </div>
+            <div id="letterContent" class="letter-body" style="display:none;"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Tab Bar -->
+    <nav class="bottom-nav">
+      <div class="bottom-nav-inner">
+        <button class="nav-btn active" data-tab="mountain" onclick="switchTab('mountain')"><span class="ico">🏔️</span><span>ยอดเขา</span></button>
+        <button class="nav-btn" data-tab="review" onclick="switchTab('review')"><span class="ico">📋</span><span>วินัย &amp; Review</span></button>
+        <button class="nav-btn" data-tab="wheel" onclick="switchTab('wheel')"><span class="ico">🎡</span><span>วงล้อ 8 มิติ</span></button>
+        <button class="nav-btn" data-tab="rewards" onclick="switchTab('rewards')"><span class="ico">🎁</span><span>รางวัล &amp; 💌</span></button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- ==================== CELL OVERRIDE SHEET ==================== -->
+  <div id="cellModal" class="modal-bg" onclick="if(event.target===this)closeModal('cellModal')">
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h3 id="cellTitle" class="sheet-title">รายละเอียดวัน</h3>
+        <button class="icon-btn" onclick="closeModal('cellModal')">✕</button>
+      </div>
+      <div id="cellDetail" style="font-size:13.5px;color:var(--text-2);background:var(--surface-2);padding:10px 12px;border-radius:12px;border:1px solid var(--border);"></div>
+      <div class="field" style="margin-top:12px;margin-bottom:4px;">
+        <label for="cellNote">โน้ตเสริมสั้นๆ (ไม่บังคับ)</label>
+        <input id="cellNote" class="input" type="text" placeholder="เช่น No-Spend Day, ฟังอังกฤษ 10 นาที..." />
+        <div id="cellPresets" class="preset-chips"></div>
+      </div>
+      <div class="ov-grid">
+        <button class="btn" style="background:var(--green-soft);color:var(--green);" onclick="applyCellOverride('pass')">✅ ผ่านวันนี้</button>
+        <button class="btn" style="background:var(--red-soft);color:var(--red);" onclick="applyCellOverride('fail')">❌ พลาดวันนี้</button>
+        <button class="btn" style="background:var(--rest-soft);color:var(--rest);" onclick="applyCellOverride('rest')">🌿 วันพักตามแผน</button>
+        <button class="btn btn-soft" onclick="applyCellOverride('auto')">✨ ใช้ค่าอัตโนมัติ</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== SETTINGS MODAL ==================== -->
+  <div id="settingsModal" class="modal-bg" onclick="if(event.target===this)closeModal('settingsModal')">
+    <div class="sheet">
+      <div class="sheet-hd">
+        <h3 class="sheet-title">⚙️ ตั้งค่า LifeOS 52</h3>
+        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <div class="form-grid">
+        <div class="field" style="margin:0;">
+          <label for="setApiUrl">ลิงก์ Apps Script Web App (/exec)</label>
+          <input id="setApiUrl" class="input" type="url" placeholder="https://script.google.com/macros/s/.../exec" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="setPillar5Name">ชื่อสายที่ 5 (สลับได้เมื่อเริ่มทำงาน Q2–Q3)</label>
+          <input id="setPillar5Name" class="input" type="text" placeholder="การเรียน / อาชีพ" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="setPillar5Sub">คำอธิบายสายที่ 5</label>
+          <input id="setPillar5Sub" class="input" type="text" placeholder="คลินิก Prosth · Pharma POS · งาน" />
+        </div>
+        <div class="field" style="margin:0;">
+          <label for="setYearStart">วันจันทร์เริ่มต้นสัปดาห์ที่ 1 (W01)</label>
+          <input id="setYearStart" class="input" type="date" />
+        </div>
+        <button class="btn btn-primary" onclick="saveSettingsForm()">💾 บันทึกการตั้งค่า</button>
+        <button class="btn btn-soft" onclick="resetConnection()">🔄 เปลี่ยนรหัส PIN / สลับโหมด</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /* ==================== Constants & State ==================== */
+    const LS_API   = 'lifeos52_api_url';
+    const LS_PIN   = 'lifeos52_pin';
+    const LS_THEME = 'lifeos52_theme';
+    const IS_GAS   = (typeof google !== 'undefined' && google.script && google.script.run);
+
+    const TH_DAYS   = ['จ.', 'อ.', 'พ.', 'พฤ.', 'ศ.', 'ส.', 'อา.'];
+    const TH_MONTHS = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+    const WHEEL_LABELS = [
+      '❤️ สุขภาพ', '🧠 จิตใจ & วินัย', '🦷 เรียน & คลินิก', '💼 อาชีพ & ธุรกิจ',
+      '💰 การเงิน', '📚 พัฒนาตัวเอง', '🏠 ครอบครัว', '🏡 บ้าน'
+    ];
+    const CELL_PRESETS = {
+      health:   ['กินยาครบ + นอน 6 ชม.', 'ออกกำลังกายแล้ว'],
+      finance:  ['🟢 No-Spend Day', 'เคลียร์สลิปครบแล้ว'],
+      learning: ['🇬🇧 ฟังอังกฤษ 10 นาที', '🤖 ทดลอง AI จริง 1 ชิ้น'],
+      family:   ['💑 20 นาทีทอง', '👨‍👩‍👧‍👦 Family Day'],
+      career:   ['ทำเคส Prosth', 'พัฒนา Pharma POS', '🌿 วันหยุดตามแผน'],
+    };
+
+    const state = {
+      mode: 'live', // 'live' | 'demo'
+      apiUrl: '',
+      pin: '',
+      weekStart: null,
+      data: null,
+      wheelPeriod: 'Q1',
+      activeCell: null,
+      demoOverrides: {},
+      demoWheel: {
+        target:   [8, 8, 10, 8, 8, 8, 9, 8],
+        baseline: [5, 6, 7, 5, 4, 6, 6, 5],
+        Q1:       [6, 7, 8, 6, 5, 7, 7, 5],
+        Q2:       null, Q3: null, Q4: null,
+      },
+      demoRewards: [
+        { id: 'mini4',  badge: '🥉 Mini Streak',  period: 'ทุก 4 สัปดาห์ติด',    condition: 'ผ่านด่าน ≥ 80% ต่อเนื่อง 4 สัปดาห์', targetWeeks: 4,  type: 'streak', reward: 'มื้อพิเศษ / เวลาพักส่วนตัว 100%', claimed: false },
+        { id: 'camp1',  badge: '🏕️ Camp 1 (Q1)',  period: 'W01–W13 (ม.ค.–มี.ค.)', condition: 'ปิดเคส Prosth 2 คน + ผ่านด่าน ≥ 10/13 สัปดาห์', targetWeeks: 10, q: 1, type: 'quarter', reward: 'ฉลองปิดเคสกับภรรยาและลูก', claimed: false },
+        { id: 'camp2',  badge: '🏕️ Camp 2 (Q2)',  period: 'W14–W26 (เม.ย.–มิ.ย.)', condition: 'ยื่นจบ + เริ่มคลินิกเอกชน + ผ่านด่าน ≥ 10/13 สัปดาห์', targetWeeks: 10, q: 2, type: 'quarter', reward: 'ฉลองเรียนจบ & เงินเดือนแรก', claimed: false },
+        { id: 'camp3',  badge: '🏕️ Camp 3 (Q3)',  period: 'W27–W39 (ก.ค.–ก.ย.)',  condition: 'ฐานรายได้ 200K + แผนหนี้/ประกัน + ผ่านด่าน ≥ 10/13 สัปดาห์', targetWeeks: 10, q: 3, type: 'quarter', reward: 'Mini Trip ครอบครัว', claimed: false },
+        { id: 'summit', badge: '🏆 Summit (W52)', period: 'W40–W52 (ต.ค.–ธ.ค.)',  condition: 'ผ่านด่านรวม ≥ 44/52 สัปดาห์ (85%)', targetWeeks: 44, type: 'total', reward: 'รางวัลใหญ่ประจำปี & เปิดอ่านจดหมาย 31 ธ.ค. 2570', claimed: false },
+      ],
+      demoSettings: { yearStart: '2026-12-28', pillar5Name: 'การเรียน / อาชีพ', pillar5Sub: 'คลินิก Prosth · Pharma POS · งาน', passPct: 80 },
+    };
+
+    /* ==================== Init & Theme ==================== */
+    function initTheme() {
+      const saved = localStorage.getItem(LS_THEME);
+      const dark = saved ? (saved === 'dark') : window.matchMedia('(prefers-color-scheme: dark)').matches;
+      document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
+      const btn = document.getElementById('themeBtn');
+      if (btn) btn.textContent = dark ? '☀️' : '🌙';
+    }
+    function toggleTheme() {
+      const cur = document.documentElement.getAttribute('data-theme') === 'dark';
+      const next = cur ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      localStorage.setItem(LS_THEME, next);
+      document.getElementById('themeBtn').textContent = next === 'dark' ? '☀️' : '🌙';
+    }
+
+    function toast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(el._t);
+      el._t = setTimeout(() => el.classList.remove('show'), 2600);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      const params = new URLSearchParams(location.search);
+      const urlApi = params.get('api');
+      if (urlApi) localStorage.setItem(LS_API, urlApi);
+
+      state.apiUrl = localStorage.getItem(LS_API) || '';
+      state.pin = localStorage.getItem(LS_PIN) || '';
+
+      if (IS_GAS) {
+        document.getElementById('apiFieldWrap').style.display = 'none';
+      } else if (state.apiUrl) {
+        document.getElementById('apiUrlInput').value = state.apiUrl;
+        document.getElementById('apiFieldWrap').style.display = 'none';
+        document.getElementById('toggleApiBtn').style.display = 'inline-block';
+      }
+
+      document.getElementById('pinInput').addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') doLogin();
+      });
+
+      if (state.pin && (IS_GAS || state.apiUrl)) {
+        document.getElementById('pinInput').value = state.pin;
+        doLogin(true);
+      }
+    });
+
+    function toggleApiField() {
+      const wrap = document.getElementById('apiFieldWrap');
+      wrap.style.display = wrap.style.display === 'none' ? 'block' : 'none';
+    }
+
+    /* ==================== Transport (Apps Script + Fetch) ==================== */
+    function callApi(payload) {
+      const body = Object.assign({}, payload, { pin: state.pin });
+      if (IS_GAS) {
+        return new Promise((resolve, reject) => {
+          google.script.run
+            .withSuccessHandler(resolve)
+            .withFailureHandler((err) => reject(new Error(err.message || String(err))))
+            .apiCall(body);
+        });
+      }
+      if (!state.apiUrl) return Promise.reject(new Error('กรุณาใส่ลิงก์ Apps Script Web App (/exec)'));
+      return fetch(state.apiUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(body),
+      }).then(async (res) => {
+        const txt = await res.text();
+        try { return JSON.parse(txt); }
+        catch (e) { throw new Error('เซิร์ฟเวอร์ไม่ได้ส่ง JSON กลับมา (ตรวจสิทธิ์ Web App = Anyone)'); }
+      });
+    }
+
+    async function doLogin(silent) {
+      const errEl = document.getElementById('authErr');
+      const btn = document.getElementById('loginBtn');
+      errEl.style.display = 'none';
+
+      if (!IS_GAS) {
+        const u = document.getElementById('apiUrlInput').value.trim();
+        if (!u) { showAuthErr('กรุณาวางลิงก์ Apps Script Web App (/exec) ก่อนครับ'); return; }
+        state.apiUrl = u;
+      }
+      const p = document.getElementById('pinInput').value.trim();
+      if (!p) { showAuthErr('กรุณากรอกรหัส PIN'); return; }
+      state.pin = p;
+      state.mode = 'live';
+
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังตรวจสอบ PIN...';
+      try {
+        const r = await callApi({ action: 'verifyPin' });
+        if (!r || !r.ok) {
+          if (silent) localStorage.removeItem(LS_PIN);
+          showAuthErr((r && r.error) || 'รหัส PIN ไม่ถูกต้อง');
+          return;
+        }
+        if (!IS_GAS) localStorage.setItem(LS_API, state.apiUrl);
+        localStorage.setItem(LS_PIN, state.pin);
+        showAppShell();
+        await loadDashboard();
+      } catch (e) {
+        showAuthErr(e.message || 'เชื่อมต่อไม่สำเร็จ');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '🔓 เข้าสู่ระบบ';
+      }
+    }
+
+    function showAuthErr(msg) {
+      const el = document.getElementById('authErr');
+      el.textContent = '⚠️ ' + msg;
+      el.style.display = 'block';
+    }
+
+    function enterDemoMode() {
+      state.mode = 'demo';
+      showAppShell();
+      loadDashboard();
+      toast('🧪 เข้าสู่โหมดทดลองใช้งาน (ข้อมูลจำลอง)');
+    }
+
+    function showAppShell() {
+      document.getElementById('authScreen').style.display = 'none';
+      document.getElementById('appShell').style.display = 'block';
+      const badge = document.getElementById('modeBadge');
+      if (state.mode === 'demo') {
+        badge.textContent = 'Demo Preview';
+        badge.classList.add('demo');
+      } else {
+        badge.textContent = 'Notion Live';
+        badge.classList.remove('demo');
+      }
+    }
+
+    function lockApp() {
+      localStorage.removeItem(LS_PIN);
+      state.pin = '';
+      document.getElementById('pinInput').value = '';
+      document.getElementById('appShell').style.display = 'none';
+      document.getElementById('authScreen').style.display = 'flex';
+      toast('🔒 ล็อกแอปเรียบร้อย');
+    }
+
+    /* ==================== Date Utils ==================== */
+    function toIsoLocal(d) {
+      const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0'), da = String(d.getDate()).padStart(2, '0');
+      return `${y}-${m}-${da}`;
+    }
+    function parseIsoLocal(iso) {
+      const [y, m, d] = iso.split('-').map(Number);
+      return new Date(y, m - 1, d, 12, 0, 0);
+    }
+    function addDaysIso(iso, n) {
+      const d = parseIsoLocal(iso);
+      d.setDate(d.getDate() + n);
+      return toIsoLocal(d);
+    }
+    function mondayOfIso(iso) {
+      const d = parseIsoLocal(iso || toIsoLocal(new Date()));
+      const dow = d.getDay();
+      d.setDate(d.getDate() + (dow === 0 ? -6 : 1 - dow));
+      return toIsoLocal(d);
+    }
+    function fmtShortTh(iso) {
+      const d = parseIsoLocal(iso);
+      return `${d.getDate()} ${TH_MONTHS[d.getMonth()]}`;
+    }
+
+    /* ==================== Load & Render Dashboard ==================== */
+    async function loadDashboard() {
+      const wkLabel = document.getElementById('weekLabel');
+      wkLabel.textContent = '⏳ กำลังซิงก์ 5 แอป...';
+      try {
+        if (state.mode === 'demo') {
+          state.data = buildDemoData(state.weekStart);
+        } else {
+          const r = await callApi({ action: 'getDashboard', weekStart: state.weekStart });
+          if (!r || !r.ok) throw new Error((r && r.error) || 'โหลดข้อมูลไม่สำเร็จ');
+          state.data = r;
+        }
+        state.weekStart = state.data.weekStart;
+        renderAll();
+      } catch (e) {
+        wkLabel.textContent = '⚠️ โหลดไม่สำเร็จ';
+        toast('⚠️ ' + e.message);
+      }
+    }
+
+    function shiftWeek(days) {
+      const base = state.weekStart || mondayOfIso();
+      state.weekStart = addDaysIso(base, days);
+      loadDashboard();
+    }
+    function jumpToCurrentWeek() {
+      state.weekStart = null;
+      loadDashboard();
+    }
+    function jumpToWeekNum(wNum) {
+      const ys = (state.data && state.data.settings && state.data.settings.yearStart) || '2026-12-28';
+      state.weekStart = addDaysIso(mondayOfIso(ys), (wNum - 1) * 7);
+      loadDashboard();
+    }
+
+    function switchTab(name) {
+      document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+      document.getElementById('tab-' + name).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === name));
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderAll() {
+      const d = state.data;
+      if (!d) return;
+      const wTxt = 'W' + String(Math.max(1, d.weekNum)).padStart(2, '0');
+      document.getElementById('weekLabel').textContent = `${wTxt} · ${fmtShortTh(d.weekStart)} – ${fmtShortTh(d.weekEnd)}`;
+      document.getElementById('quarterChip').textContent = d.quarterLabel.split(' ')[0];
+
+      const warnBox = document.getElementById('warnBox');
+      if (d.warnings && d.warnings.length) {
+        warnBox.style.display = 'block';
+        warnBox.innerHTML = '<b>⚠️ บางฐานข้อมูลยังไม่ได้ Connect ให้ Integration "LifeOS 52 Weeks":</b><br>' + d.warnings.map(esc).join('<br>');
+      } else {
+        warnBox.style.display = 'none';
+      }
+
+      renderMountain(d);
+      renderTodayPulse(d);
+      renderProsth(d);
+      renderMatrix(d);
+      renderReviewForm(d);
+      renderWheel(d);
+      renderRewards(d);
+      renderCountdown();
+    }
+
+    /* ---------- Tab 1 Renders ---------- */
+    function renderMountain(d) {
+      const s = d.summary;
+      document.getElementById('kpiWin').textContent = `${s.score}/${s.max}`;
+      document.getElementById('kpiLost').textContent = `${s.lost}`;
+      document.getElementById('kpiPct').textContent = `${s.pct}%`;
+      document.getElementById('kpiStreak').textContent = `${s.streak}w`;
+
+      const need = Math.max(0, 27 - s.score);
+      const banner = document.getElementById('passBanner');
+      if (s.passed) {
+        banner.className = 'status-banner pass';
+        banner.innerHTML = `<span>🏔️ ผ่านด่านยอดเขาแล้ว! (${s.pct}%)</span><span>ชนะตัวเอง ${s.score}/33</span>`;
+      } else {
+        banner.className = 'status-banner keep';
+        banner.innerHTML = `<span>🔥 อีก ${need} แต้มจะผ่านด่านสัปดาห์นี้</span><span>เป้า ≥ 27/33 (80%)</span>`;
+      }
+
+      document.getElementById('mountainSub').textContent = `ผ่านด่านสะสม ${s.passedWeeksCount} / 52 สัปดาห์ · เป้าพิชิตยอดเขา ≥ 44 สัปดาห์`;
+
+      // SVG Mountain
+      const prog = Math.min(1, Math.max(0.02, s.passedWeeksCount / 52));
+      const pts = [
+        [52, 178], [175, 134], [295, 92], [412, 54], [516, 28]
+      ];
+      // Interpolate climber along polyline
+      const segF = prog * (pts.length - 1);
+      const segI = Math.min(pts.length - 2, Math.floor(segF));
+      const localT = segF - segI;
+      const cx = pts[segI][0] + (pts[segI + 1][0] - pts[segI][0]) * localT;
+      const cy = pts[segI][1] + (pts[segI + 1][1] - pts[segI][1]) * localT;
+
+      const svg = document.getElementById('mountainSvg');
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="mGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#0F766E" stop-opacity="0.28"/>
+            <stop offset="100%" stop-color="#0F766E" stop-opacity="0.03"/>
+          </linearGradient>
+        </defs>
+        <path d="M18 190 L165 112 L245 142 L380 62 L440 88 L516 28 L585 190 Z" fill="url(#mGrad)" stroke="#0F766E" stroke-opacity="0.25" stroke-width="1.5"/>
+        <path d="M516 28 L492 54 L508 49 L518 59 L531 46 L544 56 Z" fill="#FFFFFF" opacity="0.85"/>
+        <polyline points="${pts.map(p => p.join(',')).join(' ')}" fill="none" stroke="#94A3B8" stroke-width="3" stroke-dasharray="5 5" opacity="0.55"/>
+        <polyline points="${pts.slice(0, segI + 1).map(p => p.join(',')).join(' ')} ${cx.toFixed(1)},${cy.toFixed(1)}" fill="none" stroke="#0F766E" stroke-width="4" stroke-linecap="round"/>
+        ${[
+          { x: 52,  y: 178, lbl: 'Base',  sub: 'W01', ok: s.passedWeeksCount >= 1 },
+          { x: 175, y: 134, lbl: 'Camp 1', sub: 'W13', ok: s.passedWeeksCount >= 10 },
+          { x: 295, y: 92,  lbl: 'Camp 2', sub: 'W26', ok: s.passedWeeksCount >= 20 },
+          { x: 412, y: 54,  lbl: 'Camp 3', sub: 'W39', ok: s.passedWeeksCount >= 30 },
+          { x: 516, y: 28,  lbl: 'Summit', sub: 'W52', ok: s.passedWeeksCount >= 44 },
+        ].map(c => `
+          <circle cx="${c.x}" cy="${c.y}" r="6" fill="${c.ok ? '#15803D' : '#FFFFFF'}" stroke="${c.ok ? '#15803D' : '#0F766E'}" stroke-width="2.5"/>
+          <text x="${c.x}" y="${c.y + 20}" text-anchor="middle" font-size="11" font-weight="700" fill="currentColor" opacity="0.8">${c.lbl}</text>
+          <text x="${c.x}" y="${c.y + 32}" text-anchor="middle" font-size="9.5" fill="currentColor" opacity="0.5">${c.sub}</text>
+        `).join('')}
+        <g transform="translate(${cx.toFixed(1)},${(cy - 14).toFixed(1)})">
+          <circle r="11" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5"/>
+          <text y="4" text-anchor="middle" font-size="11">🧗</text>
+        </g>
+      `;
+
+      // 52-week Trail Grid
+      const histMap = {};
+      (d.weekHistory || []).forEach(h => { histMap[h.weekNum] = h; });
+      const passedSet = new Set(s.passedWeeks || []);
+      const qNames = ['Q1 · W01–W13', 'Q2 · W14–W26', 'Q3 · W27–W39', 'Q4 · W40–W52'];
+      let qHtml = '';
+      for (let q = 0; q < 4; q++) {
+        const startW = q * 13 + 1;
+        let qPass = 0;
+        let dots = '';
+        for (let w = startW; w < startW + 13; w++) {
+          const isPass = passedSet.has(w);
+          if (isPass) qPass++;
+          const hasData = !!histMap[w] || w === d.weekNum;
+          const cls = ['dot', isPass ? 'pass' : (hasData ? 'partial' : ''), w === d.weekNum ? 'current' : ''].join(' ');
+          dots += `<div class="${cls}" title="W${w}" onclick="jumpToWeekNum(${w})"></div>`;
+        }
+        qHtml += `<div class="q-box"><div class="q-hd"><span>${qNames[q]}</span><span>${qPass}/13</span></div><div class="dots">${dots}</div></div>`;
+      }
+      document.getElementById('trailGrid').innerHTML = qHtml;
+    }
+
+    function renderTodayPulse(d) {
+      const todayIdx = d.dates.indexOf(d.today);
+      const showIdx = todayIdx !== -1 ? todayIdx : Math.min(6, Math.max(0, d.dates.filter(x => x <= d.today).length - 1));
+      const showDate = d.dates[showIdx];
+      document.getElementById('todaySub').textContent = `${showDate === d.today ? 'วันนี้' : 'วัน' + TH_DAYS[showIdx]} ${fmtShortTh(showDate)} · แตะปุ่มด้านขวาเพื่อดูหรือปรับสถานะ`;
+
+      const html = d.pillars.map(p => {
+        const cell = d.matrix[p.key][showIdx];
+        const stLabel = cell.state === 'pass' ? '✅ ผ่าน' : (cell.state === 'rest' ? '🌿 วันพัก' : (cell.isFuture ? '⏳ รอทำ' : '⚪ ยังไม่ติ๊ก'));
+        const stCls = cell.isFuture && cell.state !== 'pass' ? 'future' : cell.state;
+        return `
+          <div class="pulse-row">
+            <div class="pulse-info">
+              <div class="pulse-name">${p.icon} ${esc(p.name)} <small style="font-weight:500;color:var(--text-3);">(${d.pillarScores[p.key].score}/${p.max})</small></div>
+              <div class="pulse-detail">${esc(cell.detail || p.sub)}</div>
+            </div>
+            <button class="state-pill ${stCls}" onclick="openCellModal('${p.key}', ${showIdx})">${stLabel}</button>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('todayPulse').innerHTML = html;
+    }
+
+    function renderProsth(d) {
+      const pr = d.prosthProgress || { total: 0, done: 0, doing: 0, remaining: 0, scope: 'Prosth' };
+      const pct = pr.total > 0 ? Math.round((pr.done / pr.total) * 100) : 0;
+      document.getElementById('prosthPct').textContent = `${pct}%`;
+      document.getElementById('prosthFill').style.width = `${pct}%`;
+      document.getElementById('prosthSub').textContent = pr.total > 0
+        ? `หมวด ${pr.scope}: เสร็จแล้ว ${pr.done}/${pr.total} เคส · กำลังดำเนินการ ${pr.doing} · เหลือ ${pr.remaining}`
+        : 'ยังไม่พบรายการใน Progression Requirement ศปท.';
+    }
+
+    /* ---------- Tab 2 Renders ---------- */
+    function renderMatrix(d) {
+      let head = '<thead><tr><th style="text-align:left;">5 สายหลัก</th>';
+      d.dates.forEach((iso, i) => {
+        const isT = iso === d.today;
+        head += `<th class="${isT ? 'today-col' : ''}">${TH_DAYS[i]}<br><span style="font-size:10px;font-weight:500;">${Number(iso.slice(8))}</span></th>`;
+      });
+      head += '<th>รวม</th></tr></thead>';
+
+      let body = '<tbody>';
+      d.pillars.forEach(p => {
+        const sc = d.pillarScores[p.key];
+        body += `<tr><td class="p-col">${p.icon} ${esc(p.name)}<small>${esc(p.app)}</small></td>`;
+        d.matrix[p.key].forEach((cell, idx) => {
+          const ico = cell.state === 'pass' ? '✅' : (cell.state === 'rest' ? '🌿' : (cell.isFuture ? '·' : '❌'));
+          const cls = ['cell-btn', cell.state, cell.isFuture && cell.state !== 'pass' ? 'future' : '', cell.overrideState !== 'auto' ? 'has-ov' : ''].join(' ');
+          body += `<td><button class="${cls}" title="${esc(cell.detail)}" onclick="openCellModal('${p.key}', ${idx})">${ico}</button></td>`;
+        });
+        body += `<td><div class="score-pill">${sc.score}/${sc.max}</div></td></tr>`;
+      });
+      body += '</tbody>';
+      document.getElementById('matrixTable').innerHTML = head + body;
+    }
+
+    function openCellModal(pillarKey, dayIdx) {
+      const d = state.data;
+      const p = d.pillars.find(x => x.key === pillarKey);
+      const cell = d.matrix[pillarKey][dayIdx];
+      state.activeCell = { pillarKey, dayIdx, date: cell.date };
+
+      document.getElementById('cellTitle').textContent = `${p.icon} ${p.name} · ${TH_DAYS[dayIdx]} ${fmtShortTh(cell.date)}`;
+      document.getElementById('cellDetail').innerHTML = `
+        <div><b>ข้อมูลจาก ${esc(p.app)}:</b> ${esc(cell.detail || 'ไม่มีข้อมูล')}</div>
+        <div style="margin-top:4px;font-size:12px;">สถานะอัตโนมัติ: <b>${cell.autoState}</b> · สถานะตอนนี้: <b>${cell.state}</b></div>
+      `;
+      document.getElementById('cellNote').value = cell.overrideNote || '';
+      const presets = CELL_PRESETS[pillarKey] || [];
+      document.getElementById('cellPresets').innerHTML = presets.map(txt =>
+        `<button class="chip" onclick="document.getElementById('cellNote').value='${esc(txt)}'">+ ${esc(txt)}</button>`
+      ).join('');
+      openModal('cellModal');
+    }
+
+    async function applyCellOverride(newState) {
+      const ac = state.activeCell;
+      if (!ac) return;
+      const note = document.getElementById('cellNote').value.trim();
+      closeModal('cellModal');
+
+      if (state.mode === 'demo') {
+        const k = ac.date + '|' + ac.pillarKey;
+        if (newState === 'auto') delete state.demoOverrides[k];
+        else state.demoOverrides[k] = { state: newState, note };
+        loadDashboard();
+        toast('บันทึกสถานะแล้ว (Demo)');
+        return;
+      }
+
+      toast('⏳ กำลังบันทึก...');
+      try {
+        const r = await callApi({ action: 'saveOverride', date: ac.date, pillar: ac.pillarKey, state: newState, note });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'บันทึกไม่สำเร็จ');
+        toast('✅ อัปเดตเรียบร้อย');
+        await loadDashboard();
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      }
+    }
+
+    function renderReviewForm(d) {
+      const rev = d.currentReview;
+      document.getElementById('revWeakest').value   = (rev && rev.weakest) || '';
+      document.getElementById('revWin').value       = (rev && rev.win) || '';
+      document.getElementById('revBlocker').value   = (rev && rev.blocker) || '';
+      document.getElementById('revGratitude').value = (rev && rev.gratitude) || '';
+      document.getElementById('revIntention').value = (rev && rev.intention) || '';
+      document.getElementById('revFocus3').value    = (rev && rev.focus3) || '';
+
+      const linkBox = document.getElementById('revLinkBox');
+      if (rev && rev.url) {
+        document.getElementById('reviewSyncSub').textContent = `บันทึกไว้แล้วใน Notion (${rev.title}) — แก้ไขและกดบันทึกทับได้`;
+        linkBox.style.display = 'block';
+        linkBox.innerHTML = `<a href="${rev.url}" target="_blank" style="color:var(--accent-text);font-weight:700;">↗ เปิดหน้านี้ใน Notion</a>`;
+      } else {
+        document.getElementById('reviewSyncSub').textContent = 'ยังไม่ได้บันทึกสัปดาห์นี้ลง Notion · กดปุ่มด้านล่างเมื่อสรุปเสร็จ';
+        linkBox.style.display = 'none';
+      }
+    }
+
+    async function submitWeeklyReview() {
+      const d = state.data;
+      if (!d) return;
+      const btn = document.getElementById('saveRevBtn');
+      const payload = {
+        weekStart: d.weekStart,
+        weekNum: d.weekNum,
+        pageId: d.currentReview ? d.currentReview.pageId : '',
+        s1: d.pillarScores.health.score,
+        s2: d.pillarScores.finance.score,
+        s3: d.pillarScores.learning.score,
+        s4: d.pillarScores.family.score,
+        s5: d.pillarScores.career.score,
+        weakest: document.getElementById('revWeakest').value,
+        win: document.getElementById('revWin').value.trim(),
+        blocker: document.getElementById('revBlocker').value.trim(),
+        gratitude: document.getElementById('revGratitude').value.trim(),
+        intention: document.getElementById('revIntention').value.trim(),
+        focus3: document.getElementById('revFocus3').value.trim(),
+      };
+
+      if (state.mode === 'demo') {
+        toast('✅ บันทึก Weekly Review เรียบร้อย (Demo Mode)');
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังบันทึกลง Notion...';
+      try {
+        const r = await callApi({ action: 'saveWeeklyReview', review: payload });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'บันทึกไม่สำเร็จ');
+        toast('🏔️ บันทึก Weekly Review ลง Notion แล้ว!');
+        await loadDashboard();
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '☁️ บันทึก Weekly Review ลง Notion';
+      }
+    }
+
+    /* ---------- Tab 3: Wheel of Life 8 Dimensions ---------- */
+    function renderWheel(d) {
+      const wheel = d.wheel || state.demoWheel;
+      const periods = [
+        { k: 'baseline', lbl: 'Baseline 69' },
+        { k: 'Q1', lbl: 'Q1' }, { k: 'Q2', lbl: 'Q2' }, { k: 'Q3', lbl: 'Q3' }, { k: 'Q4', lbl: 'Q4' }
+      ];
+      document.getElementById('wheelPeriods').innerHTML = periods.map(p =>
+        `<button class="${state.wheelPeriod === p.k ? 'active' : ''}" onclick="selectWheelPeriod('${p.k}')">${p.lbl}</button>`
+      ).join('');
+
+      const cur = wheel[state.wheelPeriod] || wheel.Q1 || wheel.baseline || [5,5,5,5,5,5,5,5];
+      const base = wheel.baseline || [5,5,5,5,5,5,5,5];
+      const targ = wheel.target || [8,8,10,8,8,8,9,8];
+      const avg = (cur.reduce((a, b) => a + b, 0) / 8).toFixed(1);
+      document.getElementById('wheelAvg').textContent = `เฉลี่ย ${avg} / 10`;
+
+      drawRadar(cur, base, targ);
+
+      document.getElementById('wheelSliders').innerHTML = WHEEL_LABELS.map((lbl, i) => `
+        <div class="slider-row">
+          <div class="slider-lbl">${lbl}</div>
+          <input type="range" min="1" max="10" step="1" value="${cur[i]}" oninput="onWheelSlide(${i}, this.value)" />
+          <div id="wval-${i}" class="slider-val">${cur[i]}</div>
+        </div>
+      `).join('');
+    }
+
+    function selectWheelPeriod(k) {
+      state.wheelPeriod = k;
+      const w = state.data.wheel;
+      if (!w[k]) w[k] = (w.Q1 || w.baseline || [5,5,5,5,5,5,5,5]).slice();
+      renderWheel(state.data);
+    }
+
+    function onWheelSlide(idx, val) {
+      const w = state.data.wheel;
+      if (!w[state.wheelPeriod]) w[state.wheelPeriod] = (w.baseline || [5,5,5,5,5,5,5,5]).slice();
+      w[state.wheelPeriod][idx] = Number(val);
+      document.getElementById('wval-' + idx).textContent = val;
+      const cur = w[state.wheelPeriod];
+      document.getElementById('wheelAvg').textContent = `เฉลี่ย ${(cur.reduce((a, b) => a + b, 0) / 8).toFixed(1)} / 10`;
+      drawRadar(cur, w.baseline || [5,5,5,5,5,5,5,5], w.target || [8,8,10,8,8,8,9,8]);
+    }
+
+    function drawRadar(cur, base, targ) {
+      const cx = 180, cy = 160, R = 104, N = 8;
+      const pt = (i, val) => {
+        const ang = (-Math.PI / 2) + (i * 2 * Math.PI / N);
+        const r = (val / 10) * R;
+        return [cx + r * Math.cos(ang), cy + r * Math.sin(ang)];
+      };
+      const poly = (arr) => arr.map((v, i) => pt(i, v).map(n => n.toFixed(1)).join(',')).join(' ');
+
+      let rings = '';
+      [2, 4, 6, 8, 10].forEach(lv => {
+        const p = Array.from({ length: N }, (_, i) => pt(i, lv).map(n => n.toFixed(1)).join(',')).join(' ');
+        rings += `<polygon points="${p}" fill="none" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>`;
+      });
+      let axes = '';
+      WHEEL_LABELS.forEach((lbl, i) => {
+        const [x, y] = pt(i, 10);
+        const [lx, ly] = pt(i, 12.2);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x.toFixed(1)}" y2="${y.toFixed(1)}" stroke="currentColor" stroke-opacity="0.12" stroke-width="1"/>`;
+        axes += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" opacity="0.85">${lbl}</text>`;
+      });
+
+      const dots = cur.map((v, i) => {
+        const [x, y] = pt(i, v);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="#0F766E" stroke="#FFFFFF" stroke-width="1.5"/>`;
+      }).join('');
+
+      document.getElementById('radarSvg').innerHTML = `
+        ${rings}${axes}
+        <polygon points="${poly(targ)}" fill="none" stroke="#D97706" stroke-width="1.8" stroke-dasharray="4 4" opacity="0.8"/>
+        <polygon points="${poly(base)}" fill="#94A3B8" fill-opacity="0.18" stroke="#94A3B8" stroke-width="1.5"/>
+        <polygon points="${poly(cur)}"  fill="#0F766E" fill-opacity="0.26" stroke="#0F766E" stroke-width="2.5"/>
+        ${dots}
+      `;
+    }
+
+    async function submitWheel() {
+      const btn = document.getElementById('saveWheelBtn');
+      if (state.mode === 'demo') {
+        state.demoWheel = JSON.parse(JSON.stringify(state.data.wheel));
+        toast('💾 บันทึกคะแนนวงล้อแล้ว (Demo)');
+        return;
+      }
+      btn.disabled = true;
+      btn.textContent = '⏳ กำลังบันทึก...';
+      try {
+        const r = await callApi({ action: 'saveWheel', wheel: state.data.wheel });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'บันทึกไม่สำเร็จ');
+        toast('✅ บันทึกคะแนนวงล้อ 8 มิติเรียบร้อย');
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '💾 บันทึกคะแนนวงล้อ';
+      }
+    }
+
+    /* ---------- Tab 4: Rewards & Time Capsule ---------- */
+    function renderRewards(d) {
+      const passed = d.summary.passedWeeks || [];
+      const streak = d.summary.streak || 0;
+      const list = d.rewards || state.demoRewards;
+
+      document.getElementById('rewardsList').innerHTML = list.map((rw, idx) => {
+        let cur = 0;
+        if (rw.type === 'streak') cur = streak;
+        else if (rw.type === 'total') cur = passed.length;
+        else if (rw.type === 'quarter') {
+          const sW = (rw.q - 1) * 13 + 1, eW = rw.q * 13;
+          cur = passed.filter(w => w >= sW && w <= eW).length;
+        }
+        const pct = Math.min(100, Math.round((cur / rw.targetWeeks) * 100));
+        const unlocked = cur >= rw.targetWeeks;
+        return `
+          <div class="reward-item ${unlocked ? 'unlocked' : ''}">
+            <div class="reward-hd">
+              <div>
+                <strong>${esc(rw.badge)}</strong>
+                <span style="font-size:12px;color:var(--text-2);margin-left:6px;">${esc(rw.period)}</span>
+              </div>
+              <span class="badge-mode" style="${unlocked ? 'background:var(--green-soft);color:var(--green);' : ''}">${unlocked ? '🔓 ปลดล็อก!' : `${cur}/${rw.targetWeeks} สัปดาห์`}</span>
+            </div>
+            <div style="font-size:12.5px;color:var(--text-2);">${esc(rw.condition)}</div>
+            <div class="prog-track"><div class="prog-fill" style="width:${pct}%"></div></div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <input class="input" style="padding:7px 10px;font-size:13.5px;" value="${esc(rw.reward)}" oninput="state.data.rewards[${idx}].reward=this.value" placeholder="กรอกรางวัลที่อยากให้ตัวเอง..." />
+              <label style="display:flex;align-items:center;gap:4px;font-size:12px;white-space:nowrap;cursor:pointer;">
+                <input type="checkbox" ${rw.claimed ? 'checked' : ''} onchange="state.data.rewards[${idx}].claimed=this.checked" /> รับแล้ว
+              </label>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    async function submitRewards() {
+      if (state.mode === 'demo') {
+        state.demoRewards = JSON.parse(JSON.stringify(state.data.rewards));
+        toast('💾 บันทึกรางวัลเรียบร้อย (Demo)');
+        return;
+      }
+      try {
+        const r = await callApi({ action: 'saveRewards', rewards: state.data.rewards });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'บันทึกไม่สำเร็จ');
+        toast('✅ บันทึกรางวัลทั้งหมดแล้ว');
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      }
+    }
+
+    function renderCountdown() {
+      const target = new Date(2027, 11, 31, 0, 0, 0);
+      const now = new Date();
+      const diff = Math.max(0, Math.ceil((target.getTime() - now.getTime()) / 86400000));
+      document.getElementById('countdownDays').textContent = diff === 0 ? '🎉 ถึงวันเปิดจดหมายแล้ว!' : `${diff} วัน`;
+    }
+
+    async function openLetter(confirmed) {
+      const box = document.getElementById('letterContent');
+      if (box.style.display === 'block') {
+        box.style.display = 'none';
+        document.getElementById('letterActions').innerHTML = `<button class="btn btn-amber btn-sm" onclick="openLetter(false)">🔓 เปิดอ่านฉุกเฉิน (ขอกำลังใจ)</button>`;
+        return;
+      }
+      if (!confirmed) {
+        if (!confirm('จดหมายฉบับนี้ปิดผนึกไว้สำหรับวันที่ 31 ธ.ค. 2570\nคุณต้องการเปิดอ่านฉุกเฉินเพื่อขอกำลังใจตอนนี้ใช่ไหมครับ?')) return;
+      }
+      if (state.mode === 'demo') {
+        box.innerHTML = `
+          <h3>💌 ตัวอย่างจดหมาย (โหมด Demo)</h3>
+          <p>เมื่อเชื่อมต่อ Notion จริง แอปจะดึงข้อความฉบับเต็มจากหน้า <b>"💌 จดหมายถึงตัวเองในอนาคต (เปิดอ่าน 31 ธ.ค. 2570)"</b> มาแสดงที่นี่โดยตรงครับ</p>
+          <blockquote>"ถ้าเหนื่อยก็พัก เพราะเรามีวันที่ดี มากกว่าวันที่เราแย่อยู่แล้ว มั่นใจตัวเอง เราทำได้ Positive thinking เสมอ — สำเร็จแล้วโว้ยยยยยย ทำไมเก่งจังว่ะะะ"</blockquote>
+        `;
+        box.style.display = 'block';
+        document.getElementById('letterActions').innerHTML = `<button class="btn btn-soft btn-sm" onclick="openLetter(true)">🔒 ปิดผนึกเก็บไว้เหมือนเดิม</button>`;
+        return;
+      }
+      toast('⏳ กำลังเปิดผนึกจดหมายจาก Notion...');
+      try {
+        const r = await callApi({ action: 'getLetter', forceUnlock: true });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'เปิดจดหมายไม่สำเร็จ');
+        box.innerHTML = (r.blocks || []).map(b => {
+          if (b.type === 'divider') return '<hr style="border:none;border-top:1px solid var(--border);margin:12px 0;">';
+          if (b.type.startsWith('heading')) return `<h3>${esc(b.text)}</h3>`;
+          if (b.type === 'quote' || b.type === 'callout') return `<blockquote>${esc(b.text)}</blockquote>`;
+          return `<p style="margin:6px 0;">${esc(b.text)}</p>`;
+        }).join('') || '<p>ไม่พบข้อความในหน้าจดหมาย</p>';
+        box.style.display = 'block';
+        document.getElementById('letterActions').innerHTML = `<button class="btn btn-soft btn-sm" onclick="openLetter(true)">🔒 ปิดผนึกเก็บไว้เหมือนเดิม</button>`;
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      }
+    }
+
+    /* ---------- Settings Modal ---------- */
+    function openSettings() {
+      const s = (state.data && state.data.settings) || state.demoSettings;
+      document.getElementById('setApiUrl').value = state.apiUrl || '';
+      document.getElementById('setPillar5Name').value = s.pillar5Name || '';
+      document.getElementById('setPillar5Sub').value = s.pillar5Sub || '';
+      document.getElementById('setYearStart').value = s.yearStart || '2026-12-28';
+      openModal('settingsModal');
+    }
+
+    async function saveSettingsForm() {
+      const u = document.getElementById('setApiUrl').value.trim();
+      if (u && !IS_GAS) {
+        state.apiUrl = u;
+        localStorage.setItem(LS_API, u);
+      }
+      const nextSet = {
+        pillar5Name: document.getElementById('setPillar5Name').value.trim() || 'การเรียน / อาชีพ',
+        pillar5Sub:  document.getElementById('setPillar5Sub').value.trim() || 'คลินิก Prosth · Pharma POS · งาน',
+        yearStart:   document.getElementById('setYearStart').value || '2026-12-28',
+      };
+      closeModal('settingsModal');
+
+      if (state.mode === 'demo') {
+        state.demoSettings = Object.assign({}, state.demoSettings, nextSet);
+        loadDashboard();
+        toast('💾 บันทึกตั้งค่าแล้ว (Demo)');
+        return;
+      }
+      try {
+        const r = await callApi({ action: 'saveSettings', settings: nextSet });
+        if (!r || !r.ok) throw new Error((r && r.error) || 'บันทึกไม่สำเร็จ');
+        toast('✅ บันทึกการตั้งค่าเรียบร้อย');
+        await loadDashboard();
+      } catch (e) {
+        toast('⚠️ ' + e.message);
+      }
+    }
+
+    function resetConnection() {
+      closeModal('settingsModal');
+      lockApp();
+      document.getElementById('apiFieldWrap').style.display = 'block';
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function esc(s) {
+      return String(s || '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+    }
+
+    /* ==================== Demo Data Generator ==================== */
+    function buildDemoData(reqStart) {
+      const today = toIsoLocal(new Date());
+      const weekStart = mondayOfIso(reqStart || today);
+      const dates = Array.from({ length: 7 }, (_, i) => addDaysIso(weekStart, i));
+      const weekNum = Math.max(1, Math.min(52, Math.floor((parseIsoLocal(weekStart) - parseIsoLocal(mondayOfIso(state.demoSettings.yearStart))) / (7 * 86400000)) + 1));
+      const pillars = [
+        { key: 'health',   icon: '❤️', name: 'สุขภาพ',          sub: 'กินยาครบ + นอน ≥ 6 ชม.',          app: 'My Healthy',   max: 7 },
+        { key: 'finance',  icon: '💰', name: 'การเงิน',         sub: 'จดรายรับ-จ่าย / No-Spend Day',   app: 'บัญชี V2',     max: 7 },
+        { key: 'learning', icon: '📚', name: 'พัฒนาตัวเอง',     sub: 'Resources AI / ฟังอังกฤษ 10 นาที', app: 'Resources',   max: 7 },
+        { key: 'family',   icon: '🏠', name: 'ครอบครัว & ลูก',  sub: 'ภารกิจเด็กดี / 20 นาทีทอง',       app: 'ภารกิจเด็กดี', max: 7 },
+        { key: 'career',   icon: '🦷', name: state.demoSettings.pillar5Name, sub: state.demoSettings.pillar5Sub, app: 'ศปท. + Task', max: 5 },
+      ];
+      const samplePass = {
+        health:   [1,1,1,1,1,1,0],
+        finance:  [1,1,1,0,1,1,1],
+        learning: [1,0,1,1,1,0,1],
+        family:   [1,1,1,1,1,1,1],
+        career:   [1,1,1,1,1,0,0],
+      };
+      const sampleDet = {
+        health:   'กินยาครบ · นอน 6.8 ชม.',
+        finance:  'จด 3 รายการ (จ่าย ฿420)',
+        learning: 'Resources AI 2 ชิ้น · ฟังอังกฤษ',
+        family:   'ภารกิจเด็กดี อินอิน+เจเล่อ (+35 แต้ม)',
+        career:   'คลินิก Prosth 1 คาบ (บันทึก Tx แล้ว)',
+      };
+      const matrix = {}, pillarScores = {};
+      pillars.forEach(p => {
+        let raw = 0;
+        matrix[p.key] = dates.map((d, i) => {
+          const isFuture = d > today;
+          let autoState = samplePass[p.key][i] ? 'pass' : ((p.key === 'career' && i >= 5) ? 'rest' : 'fail');
+          if (isFuture && autoState === 'pass') autoState = (p.key === 'career' && i >= 5) ? 'rest' : 'fail';
+          const ov = state.demoOverrides[d + '|' + p.key];
+          const finalState = (ov && ov.state !== 'auto') ? ov.state : autoState;
+          if (finalState === 'pass') raw++;
+          return {
+            date: d, dayIdx: i, autoState, overrideState: ov ? ov.state : 'auto', overrideNote: ov ? ov.note : '',
+            state: finalState, isFuture,
+            detail: (ov && ov.note) ? ov.note : (finalState === 'pass' ? sampleDet[p.key] : (finalState === 'rest' ? 'วันหยุดตามแผน (เสาร์–อาทิตย์)' : 'ยังไม่มีรายการ (แตะเพื่อติ๊กเสริมได้)')),
+          };
+        });
+        pillarScores[p.key] = { score: Math.min(raw, p.max), raw, max: p.max };
+      });
+      const score = pillars.reduce((s, p) => s + pillarScores[p.key].score, 0);
+      const pct = Math.round((score / 33) * 100);
+      const passedWeeks = [1, 2, 3];
+      if (pct >= 80 && !passedWeeks.includes(weekNum)) passedWeeks.push(weekNum);
+      return {
+        ok: true, today, weekStart, weekEnd: dates[6], dates, weekNum,
+        quarterLabel: weekNum <= 13 ? 'Q1 (ม.ค.–มี.ค.)' : (weekNum <= 26 ? 'Q2 (เม.ย.–มิ.ย.)' : (weekNum <= 39 ? 'Q3 (ก.ค.–ก.ย.)' : 'Q4 (ต.ค.–ธ.ค.)')),
+        pillars, matrix, pillarScores,
+        summary: { score, max: 33, lost: 33 - score, pct, passed: pct >= 80, passedWeeksCount: passedWeeks.length, passedWeeks, streak: passedWeeks.length },
+        prosthProgress: { scope: 'Prosth', total: 8, done: 6, doing: 2, remaining: 2 },
+        weekHistory: [], currentReview: null,
+        wheel: JSON.parse(JSON.stringify(state.demoWheel)),
+        rewards: JSON.parse(JSON.stringify(state.demoRewards)),
+        settings: Object.assign({}, state.demoSettings),
+        warnings: [],
+      };
+    }
+  </script>
+</body>
+</html>

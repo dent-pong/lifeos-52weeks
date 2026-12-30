@@ -1,0 +1,18 @@
+{
+  "name": "LifeOS 52 — พิชิตยอดเขา 52 สัปดาห์",
+  "short_name": "LifeOS 52",
+  "description": "ระบบวัดวินัย 5 สายหลัก เชื่อม 5 แอปอัตโนมัติ · วงล้อชีวิต 8 มิติ · จดหมายถึงตัวเองในอนาคต",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#F7F7F5",
+  "theme_color": "#0F766E",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
